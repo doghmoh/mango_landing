@@ -1,0 +1,182 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Almarai', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden; /* Prevents scrollbars during animation */
+    
+    /* ===== THE MANGO ANIMATED BACKGROUND ===== */
+    
+    /* 1. Base Gradient Layer (Keeps the professional tone) */
+    background-image: linear-gradient(135deg, #1e3c72, #2a5298); 
+    
+    position: relative;
+}
+
+/* 2. The Animated Pattern Layer */
+body::before {
+    content: "";
+    position: absolute;
+    top: -50%; /* Extended to cover rotation/movement */
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    
+    /* 3. This is the Mango Pattern (using a tileable SVG pattern) */
+    /* I chose a dark gold color for the pattern to look luxurious against the blue */
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNEOEEyMzAiIGZpbGwtb3BhY2l0eT0iMC4xOCI+PHBhdGggZD0iTTM2IDI0YzAgOS45NC04LjA2IDE4LTE4IDE4UyAwIDMzLjk0IDAgMjRDMCAxNC4wNiA4LjA2IDYgMTggNkMzMC45NCA2IDM2IDE0LjA2IDM2IDI0em0tMTggMThjOC44NCAwIDE2LTguMDYgMTYtMThzLTcuMTYtMTgtMTYtMThTIDIgMTQuMDYgMiAyNGMwIDkuOTQgNy4xNiAxOCAxNiAxOHpNMzggODBDMzggNzAuMDYgNDYuMDYgNjIgNTYgNjJDNTQuOTQgNjIgMzggNzAuMDYgMzggODB6bTIyIDBDNjAgNzAuMDYgNTEuOTQgNjIgNDIgNjJDNTQuMDYgNjIgNjAgNzAuMDYgNjAgODB6bTAtMjBDNjAgNDkuMDYgNTEuOTQgNTggNDIgNThDNTQuMDYgNTggNjAgNDkuMDYgNjAgNDB6TTAgMjBDMCAxMC4wNiA4LjA2IDIgMTggMkMzMC45NCAyIDM2IDEwLjA2IDM2IDIwQzMwLjk0IDIwIDE4IDE4IDE4IDIwQzguMDYgMjAgMCAxMC4wNiAwIDIwek0wIDYwQzAgNDkuMDYgOC4wNiA0MCAxOCA0MEMzMC45NCA0MCAzNiA0OS4wNiAzNiA2MEMzMC45NCA2MCAxOCA1OCAxOCA2MEM4LjA2IDYwIDAgNDkuMDYgMCA2MHpNMzggMEMzOCA5Ljk0IDQ2LjA2IDE4IDU2IDE4QzU0Ljk0IDE4IDM4IDkuOTQgMzggMHptMjIgMEM2MCA5Ljk0IDUxLjk0IDE4IDQyIDE4QzU0LjA2IDE4IDYwIDkuOTQgNjAgMHoiLz48L2c+PC9nPjwvc3ZnPg==');
+    
+    background-repeat: repeat;
+    background-size: 120px; /* Adjust size of mango pattern here */
+    
+    /* 4. Link to animation */
+    animation: driftBackground 60s linear infinite;
+    
+    z-index: -1; /* Puts it behind everything */
+}
+
+/* 5. Definition of the animation */
+@keyframes driftBackground {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    to {
+        /* Move the entire pattern slightly diagonally and rotate slowly */
+        transform: translate(100px, 100px) rotate(5deg);
+    }
+}
+
+/* (The rest of the CSS below is the fixed layout code from the previous step) */
+
+/* Container & Layout */
+.container {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    max-width: 1100px;
+    width: 100%;
+    z-index: 10; /* Ensures content is above the background layer */
+}
+
+/* Image Styling */
+.image-wrapper {
+    position: relative;
+    width: 450px;
+    height: 400px;
+}
+
+.image-wrapper img {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    transition: transform 0.4s ease, z-index 0.4s;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.img-1 {
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.img-2 {
+    bottom: 0;
+    right: 0;
+    z-index: 2;
+    animation-delay: 0.3s !important;
+}
+
+/* Interaction */
+.image-wrapper img:hover {
+    transform: scale(1.05) translateY(-10px);
+    z-index: 10;
+}
+
+/* Text Styling */
+.text-content {
+    max-width: 450px;
+    text-align: right;
+}
+
+.text-content h1 {
+    color: #FFD700; /* Gold */
+    font-size: clamp(32px, 5vw, 56px);
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.text-content p {
+    color: #f0f0f0;
+    font-size: clamp(16px, 2vw, 22px);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Button */
+button {
+    background: #25D366;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1ebe5d;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4);
+}
+
+/* Keyframes for content fade-in */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Fixes */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .text-content {
+        text-align: center;
+        order: 2;
+    }
+
+    .image-wrapper {
+        width: 320px;
+        height: 280px;
+        order: 1;
+    }
+
+    .image-wrapper img {
+        width: 200px;
+        height: 200px;
+    }
+}

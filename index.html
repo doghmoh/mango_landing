@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ضمان المانجو الذهبي</title>
+    <link rel="stylesheet" href="1.css">
+    <link href="https://fonts.cdnfonts.com/css/almarai" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="image-wrapper">
+            <img src="mang1.jpg" alt="Mango 1" class="img-1">
+            <img src="mang2.jpg" alt="Mango 2" class="img-2">
+        </div>
+
+        <div class="text-content">
+            <h1>ضمان ذهبي</h1>
+            <p>إذا ما عجبتك المانجو، نرجّع لك فلوسك كاملة — والكرتون يبقى عندك</p>
+            <button id="whatsappButton">
+                <i class="fab fa-whatsapp"></i>
+                تواصل معي
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('whatsappButton').addEventListener('click', function () {
+            const phoneNumber = '+966599338280';
+            const message = 'السلام عليكم، كم سعر المانجو؟';
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${encodeURIComponent(phoneNumber)}&text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+
+</html>
